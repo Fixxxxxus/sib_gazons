@@ -41,6 +41,10 @@ jobs:
   deploy-pages:
     needs: deploy
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      pages: write
+      contents: read
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
