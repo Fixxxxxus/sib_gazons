@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
+  env: { NEXT_PUBLIC_BASE_PATH: '/sib_gazons' },
   basePath: '/sib_gazons',
   assetPrefix: '/sib_gazons/',
   images: { unoptimized: true },

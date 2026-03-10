@@ -7,7 +7,8 @@ import { useRef, useEffect, useState } from "react";
  * Приоритет: NEXT_PUBLIC_HERO_VIDEO_URL → /hero-video.mp4 (локальный) → таймлапс Mixkit → статичный фон.
  */
 const GRASS_VIDEO_URL = "https://assets.mixkit.co/videos/15959/15959-720.mp4";
-const LOCAL_VIDEO = "/hero-video.mp4";
+const BASE = typeof window !== "undefined" ? (process.env.NEXT_PUBLIC_BASE_PATH || "") : "";
+const LOCAL_VIDEO = `${BASE}/hero-video.mp4`;
 
 const SOURCES = [LOCAL_VIDEO, GRASS_VIDEO_URL] as const;
 

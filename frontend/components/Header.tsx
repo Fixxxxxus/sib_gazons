@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { asset } from "@/lib/assetPath";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -29,7 +30,7 @@ export function Header() {
           className="flex items-center gap-3 font-display text-xl font-bold tracking-tight text-primary transition hover:text-primary-light"
         >
           <Image
-            src="/logo.png"
+            src={asset("/logo.png")}
             alt="Озеленение территорий"
             width={48}
             height={48}

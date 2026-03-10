@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { HeroVideo } from "@/components/HeroVideo";
+import { asset } from "@/lib/assetPath";
 
 // Карточки направлений — фото из public/images/directions/ (сгенерированы под тематику)
 const directions = [
@@ -99,7 +100,7 @@ export default function HomePage() {
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream">
                   <img
-                    src={item.image}
+                    src={asset(item.image)}
                     alt={item.alt}
                     className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                     loading="lazy"
@@ -157,7 +158,7 @@ export default function HomePage() {
           className="absolute inset-0 h-full w-full object-cover"
           aria-hidden
         >
-          <source src="/sluzhba-zaboty.mp4" type="video/mp4" />
+          <source src={asset("/sluzhba-zaboty.mp4")} type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-black/20" aria-hidden />
         <div className="container-narrow relative z-10 flex min-h-[50vh] flex-col items-center justify-center text-center">
@@ -186,7 +187,7 @@ export default function HomePage() {
           >
             <div className="relative aspect-[4/3] w-full shrink-0 sm:aspect-[3/2] sm:w-1/2 lg:aspect-[16/10] lg:w-[55%]">
               <Image
-                src="/images/catalog-hero.png"
+                src={asset("/images/catalog-hero.png")}
                 alt="Растения в каталоге — горшечные растения, каталог"
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
@@ -217,7 +218,7 @@ export default function HomePage() {
           >
             <div className="relative aspect-[4/3] w-full shrink-0 sm:aspect-[3/2] sm:w-1/2 lg:aspect-[16/10] lg:w-[55%]">
               <Image
-                src="/images/client-card.png"
+                src={asset("/images/client-card.png")}
                 alt="Карта клиента — бонусы и скидки"
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
