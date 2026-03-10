@@ -1,9 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
-  // Если сайт будет по адресу https://USERNAME.github.io/sib_gazons/ — раскомментируй:
-  // basePath: '/sib_gazons',
-  // assetPrefix: '/sib_gazons/',
+  basePath: '/sib_gazons',
+  assetPrefix: '/sib_gazons/',
   images: { unoptimized: true },
   async redirects() {
     return [{ source: '/baza-znaniy', destination: '/expert', permanent: true }];
