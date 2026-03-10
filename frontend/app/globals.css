@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #0f3d2a;
+  --color-accent: #c9a227;
+  --color-cream: #f7f5f0;
+  --color-ink: #1a1a1a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-ink antialiased;
+    font-feature-settings: "ss01" 1, "ss02" 1;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-white shadow-soft transition-all duration-300 hover:scale-[1.02] hover:shadow-soft-lg hover:bg-primary-light focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-cream active:scale-[0.98];
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 font-semibold text-primary-dark shadow-soft transition-all duration-300 hover:scale-[1.02] hover:shadow-glow hover:bg-accent-light focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-cream active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary/20 bg-white/80 px-8 py-4 font-semibold text-primary backdrop-blur-sm transition-all duration-300 hover:border-primary/40 hover:bg-primary/5 hover:shadow-soft focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2 focus:ring-offset-cream active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium text-ink-soft transition-colors hover:bg-primary-muted hover:text-primary;
+  }
+  .section-heading {
+    @apply font-display text-display-lg font-bold tracking-tight text-ink;
+  }
+  .section-label {
+    @apply text-sm font-semibold uppercase tracking-widest text-accent-dark;
+  }
+  .container-narrow {
+    @apply mx-auto max-w-6xl px-5 sm:px-8 lg:px-12;
+  }
+  .container-wide {
+    @apply mx-auto max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .card {
+    @apply rounded-3xl border border-primary/5 bg-white p-8 shadow-soft transition-all duration-300 hover:border-primary/10 hover:shadow-card-hover;
+  }
+  .card-elevated {
+    @apply rounded-3xl border-0 bg-white p-8 shadow-soft-lg transition-all duration-300 hover:shadow-card-hover;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Subtle grain overlay for premium feel */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #0f3d2a 0%, #1a5c3d 50%, #0f3d2a 100%);
+}
+
+.gradient-text-light {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.92) 100%);
+}
+
+/* Таймлапс растущего газона: трава «растёт» снизу вверх */
+@keyframes grass-grow {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.7;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0.95;
+  }
+}
+
+.hero-grass-timelapse {
+  animation: grass-grow 12s ease-in-out infinite;
+}
